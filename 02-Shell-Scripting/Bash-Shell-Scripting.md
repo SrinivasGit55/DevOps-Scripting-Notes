@@ -438,28 +438,28 @@ An indexed array stores multiple values under one variable name.
 
 Access array elements:
 
-    echo "$@{environments[0]}"
-    echo "$@{environments[1]}"
+    echo "${environments[0]}"
+    echo "${environments[1]}"
 
 Bash indexed arrays use zero-based indexing, so the first element is at index 0.
 
 Useful array operations:
 
     # Print all elements
-    echo "$@{environments[@]}"
+    echo "${environments[@]}"
 
     # Number of elements
-    echo "$@{#environments[@]}"
+    echo "${#environments[@]}"
 
     # Add an element
     environments+=("dr")
 
     # Loop through each element
-    for environment in "$@{environments[@]}"; do
+    for environment in "${environments[@]}"; do
         echo "$environment"
     done
 
-Quote "$@{environments[@]}" when iterating over array elements. This preserves each element as a separate value, including elements that contain spaces.
+Quote "${environments[@]}" when iterating over array elements. This preserves each element as a separate value, including elements that contain spaces.
 
 ## 9. IFS, Command Substitution, and Arithmetic
 
